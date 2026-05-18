@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyberbullying AI Detection</title>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            text-align: center;
+            color: white;
+        }
+        .container {
+            margin-top: 40px;
+            background: rgba(0,0,0,0.75);
+            padding: 40px;
+            border-radius: 20px;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0px 0px 40px rgba(0,0,0,0.6);
+        }
+        textarea, input[type=file] {
+            width: 80%;
+            padding: 12px;
+            margin: 15px;
+            border-radius: 10px;
+            border: none;
+        }
+        button {
+            padding: 12px 25px;
+            border-radius: 10px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+        img {
+            margin-top: 20px;
+            max-width: 300px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Cyberbullying Detection System</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            <h3>📝 Enter Text</h3>
+            <textarea name="text_input" rows="4" placeholder="Type social media text here..."></textarea>
+
+            <h3>🖼 Upload Image</h3>
+            <input type="file" name="image_input">
+
+            <br>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            {{ result }}
+        </div>
+        {% endif %}
+
+        {% if preview %}
+        <img src="{{ preview }}">
+        {% endif %}
+    </div>
+</body>
+</html>
